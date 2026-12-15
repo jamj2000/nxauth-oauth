@@ -1,7 +1,16 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '@/generated/prisma/client';
 
-const prisma = global.prisma || new PrismaClient()
+const globalForPrisma = globalThis
 
-if (process.env.NODE_ENV !== 'production') global.prisma = prisma
+const prisma =
+    globalForPrisma.prisma ??
+    new PrismaClient({
+        adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+    });
+
+if (process.env.NODE_ENV !== 'production') {
+    globalForPrisma.prisma = prisma;
+}
 
 export default prisma
