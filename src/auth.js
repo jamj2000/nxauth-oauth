@@ -6,7 +6,11 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import prisma from "@/lib/prisma"
 
 const options = {
-    providers: [Google, GitHub, Discord],
+    providers: [
+        Google({ allowDangerousEmailAccountLinking: true }),
+        GitHub({ allowDangerousEmailAccountLinking: true }),
+        Discord({ allowDangerousEmailAccountLinking: true })
+    ],
     adapter: PrismaAdapter(prisma),
     session: { strategy: "jwt" },
     pages: {
